@@ -1,5 +1,5 @@
-## table 태그 사용
-- Board 구현시 사용
+# Board 구현
+### table 태그 사용
 - table 태그에 컬러 추가하는 방식
 ```html
 <table class="stage_container">
@@ -51,7 +51,7 @@ for (let i = 0; i < HEIGHT; i++) {
 stage.innerHTML = ground.join('')
 ```
 
-## Keyboard Event
+### Keyboard Event
 ```javascript
 
 document.addEventListener('keydown', (event) => {
@@ -80,5 +80,18 @@ document.addEventListener('keydown', (event) => {
 ## setInterval, clearInterval
 
 ## 객체리터럴
+```javascript
+blockInfo = {
+        type: next,
+        direction: 0,
+        n: 0,
+        m: 3
+    };
+```
+
+## spread 연산자
+```javascript
+movingBlock = { ...blockInfo }
+```
 
 ## classList
