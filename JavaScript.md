@@ -76,3 +76,9 @@ document.addEventListener('keydown', (event) => {
     }
 })
 ```
+
+## setInterval, clearInterval
+
+## 객체리터럴
+
+## classList
