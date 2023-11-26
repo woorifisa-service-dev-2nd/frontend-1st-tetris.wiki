@@ -1,44 +1,46 @@
-# 1. Board 구현
+# 1. 테트리스 보드 구현
 ### table 태그
 - table 태그에 컬러 추가하는 방식
+- html 태그에 하드코딩 하지 않고, javascript코드로 board를 만들도록함
 ```html
 <table class="stage_container">
-        <tbody class="stage">
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
+  <tbody class="stage">
+       <tr>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+       </tr>
 
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+       <tr>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+         <td></td>
+       </tr>
+   </tbody>
+</table>
 ```
 
-```javascript
+```
 // html
 <table class="stage_container">
    <tbody class="stage"></tbody>
 </table>
-
+```
+```javascript
 // javascript
 let ground = []
 for (let i = 0; i < HEIGHT; i++) {
@@ -51,13 +53,15 @@ for (let i = 0; i < HEIGHT; i++) {
 stage.innerHTML = ground.join('')
 ```
 
-# 2.블록 이동
+<br>
+
+# 2. 블록 이동
 ### Keyboard Event
 ```javascript
 document.addEventListener('keydown', (event) => {
     switch (event.key) {
         case 'ArrowRight':
-            moveBlock('m', 1)
+            moveBlock('m', 1) // 방향을 이동시키는 moveBlock 함수에 방향 전달
             break
         case 'ArrowLeft':
             moveBlock('m', -1)
@@ -84,14 +88,15 @@ document.addEventListener('keydown', (event) => {
 clearInterval(downInterval) // 호출된 함수 제거
 downInterval = setInterval(callback함수, DURATION) // callback함수 반복 호출
 ```
-## 객체리터럴
-- 객체리터럴을 사용한 이유 : 변경이 필요한 값을 저장해놓기 위함
+
+## 객체리터럴 선언
+- 객체리터럴을 사용 이유 : 변경이 필요한 값을 정의 및 저장해놓기 위함
 ```javascript
 blockInfo = {
-     type: next,
-     direction: 0,
-     n: 0,
-     m: 3
+     type: next, // block 타입 
+     direction: 0, // 방향
+     n: 0, // 좌표의 x축
+     m: 3 // 좌표의 y축
 };
 ```
 
@@ -110,6 +115,7 @@ blockInfo = {
      m: 3
 };
 
+// spread 연산자를 사용하지 않았다면?
 movingBlock = {
    type: blockInfo.type,
    direction: blockInfo.direction,
