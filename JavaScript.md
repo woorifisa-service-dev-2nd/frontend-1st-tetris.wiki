@@ -95,8 +95,8 @@ downInterval = setInterval(callback함수, DURATION) // callback함수 반복 �
 blockInfo = {
      type: next, // block 타입 
      direction: 0, // 방향
-     n: 0, // 좌표의 x축
-     m: 3 // 좌표의 y축
+     n: 0, // 좌표의 y축
+     m: 3 // 좌표의 x축
 };
 ```
 
